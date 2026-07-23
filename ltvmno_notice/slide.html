@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+<title>LTV × MNO Profile 도입 — 페이지</title>
+<style>
+  .nav{display:flex;gap:14px;align-items:center;justify-content:center;margin:14px 0 2px;
+        font-family:'Pretendard','Apple SD Gothic Neo',sans-serif;}
+  .nav a{font-size:14px;color:#2A3A9E;text-decoration:none;font-weight:600;}
+  .nav b{font-size:14px;color:#16171C;font-weight:700;}
+</style>
+</head>
+<body>
+<div class="nav" id="nav"></div>
+<div id="slide"></div>
+<script src="slides.js"></script>
+<script src="slides/01-cover.js"></script>
+<script src="slides/02-journey.js"></script>
+<script src="slides/03-customer-360.js"></script>
+<script src="slides/04-ltv-mno-supplier.js"></script>
+<script src="slides/05-dynamic-flow.js"></script>
+<script src="slides/06-cross-insight.js"></script>
+<script src="slides/07-usage.js"></script>
+<script src="slides/08-summary.js"></script>
+<script src="slides/10-appendix-tablemeta-ltv.js"></script>
+<script src="slides/11-appendix-tablemeta-mno.js"></script>
+<script src="slides/12-appendix-tablemeta-dynamic.js"></script>
+<script src="render.js"></script>
+<script>
+  var p = new URLSearchParams(location.search);
+  var n = parseInt(p.get('n') || '1', 10);
+  renderOne(document.getElementById('slide'), n - 1);
+  var total = slideList().length;
+  var prev = Math.max(1, n - 1), next = Math.min(total, n + 1);
+  document.getElementById('nav').innerHTML =
+    '<a href="?n=' + prev + '">← 이전</a><b>' + n + ' / ' + total + '</b>' +
+    '<a href="?n=' + next + '">다음 →</a><a href="index.html">전체 보기</a>';
+</script>
+</body>
+</html>
